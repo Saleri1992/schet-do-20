@@ -449,49 +449,49 @@ function updateSyncHint() {
 const LEVELS = {
   1: {
     id: 1,
-    name: "Лёгкий",
+    name: "До 20",
     theme: "easy",
     coin: 1,
     limit: null,
     balloons: ["🎈", "⭐", "🎈"],
-    subtitle: "Простые примеры. Ответ принимается любой — итог в конце.",
+    subtitle: "Сложение и вычитание до 20. Только положительные числа.",
   },
   2: {
     id: 2,
-    name: "Средний",
+    name: "Двузначные",
     theme: "medium",
     coin: 2,
     limit: null,
     balloons: ["⭐", "🌟", "⭐"],
-    subtitle: "Суммы 10–20 и вычитание из двузначного числа.",
+    subtitle: "Двузначные + и − без перехода через десяток.",
   },
   3: {
     id: 3,
-    name: "Сложный",
+    name: "С переходом",
     theme: "sharp",
     coin: 3,
     limit: null,
     balloons: ["⚡", "🌟", "⚡"],
-    subtitle: "Переход через десяток: 7+8 и 15−8. Плюс 3 примера как на среднем.",
+    subtitle: "Двузначные с переходом через десяток. Ответ до 100.",
   },
   4: {
     id: 4,
-    name: "Хард",
+    name: "Уравнения",
     theme: "hard",
     coin: 4,
     limit: HARD_LIMIT_MS,
     balloons: ["🔥", "⚡", "🔥"],
-    subtitle: "Как сложный, но на весь тест только 1 минута!",
+    subtitle: "Найди неизвестное: □ + 8 = 15. На весь тест 1 минута.",
   },
   5: {
     id: 5,
-    name: "Реальный хард",
+    name: "Смешанно",
     theme: "exam",
     coin: 5,
     limit: HARD_LIMIT_MS,
     school: true,
     balloons: ["📕", "✏️", "📕"],
-    subtitle: "Минута + школьная оценка. Буст «Читер» прощает ошибки (до 4).",
+    subtitle: "Двузначные и уравнения. Минута + школьная оценка.",
   },
     6: {
     id: 6,
@@ -501,7 +501,7 @@ const LEVELS = {
     limit: null,
     secret: true,
     balloons: ["🗝️", "✨", "🗝️"],
-    subtitle: "Секрет: числа до 30. Без таймера. Открывается за скорость во всех режимах.",
+    subtitle: "Секрет: двузначные и уравнения до 100. Без таймера.",
   },
   7: {
     id: 7, name: "Бой 1", theme: "boss", coin: 12, limit: null, battle: true, battleTier: 1,
@@ -590,6 +590,66 @@ const UNIT_LEVELS = {
     introKind: "clock",
     balloons: ["🕒", "⏰", "🕐"],
     subtitle: "Механические часы: обучение, четверть/половина, прочитать стрелки и поставить их самому.",
+  },
+};
+
+/** «2 действия»: выражения, скобки и задачи. Не путать с базой. */
+const CHAIN_LEVELS = {
+  1: {
+    id: 1,
+    name: "Три числа",
+    theme: "easy",
+    coin: 2,
+    limit: null,
+    balloons: ["🧠", "➕", "🧠"],
+    subtitle: "Выражения из трёх чисел: 8 + 5 − 4. Считаем слева направо.",
+  },
+  2: {
+    id: 2,
+    name: "Скобки",
+    theme: "medium",
+    coin: 2,
+    limit: null,
+    balloons: ["📎", "➕", "📎"],
+    subtitle: "Сначала скобки: 18 − (6 + 5). Потом остальное.",
+  },
+  3: {
+    id: 3,
+    name: "Двузначные",
+    theme: "sharp",
+    coin: 3,
+    limit: null,
+    balloons: ["⚡", "🧠", "⚡"],
+    subtitle: "Три числа и скобки с двузначными. Ответ положительный.",
+  },
+  4: {
+    id: 4,
+    name: "Задачи",
+    theme: "hard",
+    coin: 4,
+    limit: null,
+    balloons: ["📘", "✏️", "📘"],
+    subtitle: "10 задач в 2 действия для 2–3 класса. Числа каждый раз новые.",
+  },
+  5: {
+    id: 5,
+    name: "Смешанно",
+    theme: "exam",
+    coin: 5,
+    limit: 2 * 60 * 1000,
+    school: true,
+    balloons: ["📕", "✏️", "📕"],
+    subtitle: "Задачи, скобки и три числа. 2 минуты + школьная оценка.",
+  },
+  6: {
+    id: 6,
+    name: "Секрет",
+    theme: "secret",
+    coin: 8,
+    limit: null,
+    secret: true,
+    balloons: ["🗝️", "✨", "🗝️"],
+    subtitle: "Секрет: сложные выражения со скобками. Без таймера.",
   },
 };
 
@@ -712,30 +772,30 @@ const MODE_META = {
     name: "База",
     unlockText: "Базовые уровни",
     maxLevel: SECRET_LEVEL,
-    levelNames: ["Лёгкий", "Средний", "Сложный", "Хард", "Реальный хард", "Секрет"],
+    levelNames: ["До 20", "Двузначные", "С переходом", "Уравнения", "Смешанно", "Секрет"],
     levelDescs: [
-      "Простые + и − до 20",
-      "Двузначные суммы и вычитание из 10–20",
-      "7+8 и 15−8, плюс 3 примера как на среднем",
-      "Как сложный, но только 1 минута",
-      "1 минута + школьная оценка: 1 ошибка — 4, 2 — 3, 3+ — 2",
-      "Секрет: +/− до 30, без таймера",
+      "Сложение и вычитание до 20, только положительные",
+      "Двузначные + и − без перехода через десяток",
+      "Двузначные с переходом через десяток",
+      "Уравнения с неизвестным: □ + 8 = 15. 1 минута",
+      "Двузначные и уравнения. Минута + школьная оценка",
+      "Секрет: двузначные и уравнения до 100, без таймера",
     ],
     themes: ["easy", "medium", "sharp", "hard", "exam", "secret"],
   },
   [MODE_CHAIN]: {
     id: MODE_CHAIN,
     name: "2 действия",
-    unlockText: "Цепочки в 2 действия",
+    unlockText: "Выражения и задачи",
     maxLevel: SECRET_LEVEL,
-    levelNames: ["Лёгкий", "Средний", "Сложный", "Хард", "Реальный хард", "Секрет"],
+    levelNames: ["Три числа", "Скобки", "Двузначные", "Задачи", "Смешанно", "Секрет"],
     levelDescs: [
-      "Примеры в 2 шага до 20. Тут можно и с нулём.",
-      "2 шага: +/− без нулей и без отрицательных",
-      "Больше смешанных вариантов +/− в 2 шага",
-      "Как сложный, но на весь тест 1 минута",
-      "Минута + школьная оценка в режиме 2 шага",
-      "Секрет: 2 шага до 30, без таймера",
+      "Выражения из трёх чисел, слева направо",
+      "Сначала действие в скобках",
+      "Три числа и скобки с двузначными",
+      "10 задач в 2 действия, числа каждый раз новые",
+      "Задачи и выражения. 2 минуты + школьная оценка",
+      "Секрет: сложные выражения со скобками, без таймера",
     ],
     themes: ["easy", "medium", "sharp", "hard", "exam", "secret"],
   },
@@ -789,8 +849,8 @@ const MODE_META = {
     id: MODE_ENG,
     name: "Английский",
     unlockText: "Лестница английского",
-    maxLevel: 7,
-    levelNames: ["Слова", "Цвета", "Школа", "Фразы", "Смешанно", "Пиши слова", "Пиши ещё"],
+    maxLevel: 11,
+    levelNames: ["Слова", "Цвета", "Школа", "Фразы", "Смешанно", "Пиши слова", "Пиши ещё", "Я и мы", "Глаголы", "Вопросы", "Артикли"],
     levelDescs: [
       "Животные и вещи: выбери перевод (1/2/3)",
       "Цвета и числа на английском",
@@ -799,8 +859,12 @@ const MODE_META = {
       "Всё вместе (выбор)",
       "Набери слово сам: кот → cat",
       "Набери слова из школы и фраз",
+      "I, you, he, she, it, we, they",
+      "Глаголы: run, play, read, eat…",
+      "What, where, who, when, why, how",
+      "Что такое a и the и когда их ставить",
     ],
-    themes: ["easy", "medium", "sharp", "hard", "exam", "exam", "exam"],
+    themes: ["easy", "medium", "sharp", "hard", "exam", "exam", "exam", "medium", "sharp", "hard", "exam"],
   },
   [MODE_CODE]: {
     id: MODE_CODE,
@@ -875,7 +939,7 @@ const PROFESSIONS = {
   [THEME_ENG]: [
     { id: "eng_reader", name: "Читатель", icon: "📖", need: 1, desc: "Первая 10/10 по английскому" },
     { id: "eng_talker", name: "Говорун", icon: "🗣️", need: 3, desc: "3 этапа английского на 10/10" },
-    { id: "eng_poly", name: "Полиглот", icon: "🌍", need: 7, desc: "Вся лестница английского" },
+    { id: "eng_poly", name: "Полиглот", icon: "🌍", need: 11, desc: "Вся лестница английского" },
   ],
   [THEME_CODE]: [
     { id: "code_hatch", name: "Юный геймер-ПК", icon: "🎮", need: 1, desc: "Первая 10/10 по ПК" },
@@ -1265,6 +1329,55 @@ const ENG_LEVELS = {
   5: { id: 5, name: "Смешанно", theme: "exam", coin: 5, eng: "mixed", balloons: ["🎲", "🇬🇧", "🎲"], subtitle: "Всё вместе — выбор ответа." },
   6: { id: 6, name: "Пиши слова", theme: "exam", coin: 5, eng: "type_easy", typeText: true, balloons: ["⌨️", "🇬🇧", "✏️"], subtitle: "Набери английское слово сам: кот → cat." },
   7: { id: 7, name: "Пиши ещё", theme: "exam", coin: 6, eng: "type_more", typeText: true, balloons: ["⌨️", "🇬🇧", "📝"], subtitle: "Школа и короткие фразы — набери правильно." },
+  8: { id: 8, name: "Я и мы", theme: "medium", coin: 3, eng: "pronouns", intro: true, balloons: ["🙂", "🇬🇧", "👥"], subtitle: "I, you, he, she, it, we, they — кто это." },
+  9: { id: 9, name: "Глаголы", theme: "sharp", coin: 4, eng: "verbs", intro: true, balloons: ["🏃", "🇬🇧", "📖"], subtitle: "Что делают: run, jump, eat, read, play." },
+  10: { id: 10, name: "Вопросы", theme: "hard", coin: 4, eng: "questions", intro: true, balloons: ["❓", "🇬🇧", "🔎"], subtitle: "What, where, who, when, why, how." },
+  11: { id: 11, name: "Артикли", theme: "exam", coin: 5, eng: "articles", intro: true, balloons: ["🅰️", "🇬🇧", "📘"], subtitle: "A и the: что это и когда какое слово ставить." },
+};
+
+const ENG_INTRO_MS = 14 * 1000;
+
+const ENG_LESSONS = {
+  pronouns: {
+    title: "Кто это: I, we, they",
+    lead: "Местоимение заменяет имя. Сначала запомни, кто есть кто.",
+    points: [
+      { ico: "🙂", text: "I — я. You — ты или вы." },
+      { ico: "👦", text: "He — он. She — она. It — оно, про предмет или животное." },
+      { ico: "👥", text: "We — мы. They — они." },
+      { ico: "💬", text: "We play — мы играем. They read — они читают." },
+    ],
+  },
+  verbs: {
+    title: "Глаголы — слова действия",
+    lead: "Глагол говорит, что кто-то делает.",
+    points: [
+      { ico: "🏃", text: "run — бежать, jump — прыгать, swim — плавать." },
+      { ico: "🍎", text: "eat — есть, drink — пить, sleep — спать." },
+      { ico: "📖", text: "read — читать, write — писать, draw — рисовать." },
+      { ico: "⚽", text: "play — играть, go — идти, see — видеть, like — нравиться." },
+    ],
+  },
+  questions: {
+    title: "Вопросительные слова",
+    lead: "С этих слов начинается вопрос.",
+    points: [
+      { ico: "❓", text: "What — что? What is this? — Что это?" },
+      { ico: "📍", text: "Where — где? Where is the cat? — Где кот?" },
+      { ico: "👤", text: "Who — кто? When — когда?" },
+      { ico: "💡", text: "Why — почему? How — как?" },
+    ],
+  },
+  articles: {
+    title: "Артикли a и the",
+    lead: "Артикль — маленькое слово перед предметом. В русском его часто нет, а в английском он нужен.",
+    points: [
+      { ico: "🅰️", text: "A или an — один любой предмет: a cat — какая-то кошка, an apple — какое-то яблоко." },
+      { ico: "🔤", text: "An ставим перед гласным звуком: an apple, an egg. A — перед согласным: a book, a dog." },
+      { ico: "👉", text: "The — этот, уже известный или единственный: the sun — солнце, the cat — та самая кошка." },
+      { ico: "🗣️", text: "Сначала: I see a dog. Потом, когда собака уже известна: The dog is big." },
+    ],
+  },
 };
 
 const CODE_LEVELS = {
@@ -1770,7 +1883,62 @@ const ENG_WORDS = {
     { en: "I am fine", ru: "У меня всё хорошо", ico: "😊" },
     { en: "Good morning", ru: "Доброе утро", ico: "🌅" },
   ],
+  pronouns: [
+    { en: "I", ru: "я", ico: "🙂" },
+    { en: "you", ru: "ты", ico: "👉" },
+    { en: "he", ru: "он", ico: "👦" },
+    { en: "she", ru: "она", ico: "👧" },
+    { en: "it", ru: "оно", ico: "📦" },
+    { en: "we", ru: "мы", ico: "👫" },
+    { en: "they", ru: "они", ico: "👥" },
+    { en: "we play", ru: "мы играем", ico: "⚽" },
+    { en: "they read", ru: "они читают", ico: "📖" },
+    { en: "I see", ru: "я вижу", ico: "👀" },
+  ],
+  verbs: [
+    { en: "run", ru: "бежать", ico: "🏃" },
+    { en: "jump", ru: "прыгать", ico: "🦘" },
+    { en: "eat", ru: "есть", ico: "🍽️" },
+    { en: "drink", ru: "пить", ico: "🥤" },
+    { en: "read", ru: "читать", ico: "📖" },
+    { en: "write", ru: "писать", ico: "✍️" },
+    { en: "play", ru: "играть", ico: "⚽" },
+    { en: "go", ru: "идти", ico: "🚶" },
+    { en: "see", ru: "видеть", ico: "👀" },
+    { en: "like", ru: "нравиться", ico: "💛" },
+    { en: "sleep", ru: "спать", ico: "😴" },
+    { en: "draw", ru: "рисовать", ico: "🎨" },
+    { en: "sing", ru: "петь", ico: "🎤" },
+    { en: "swim", ru: "плавать", ico: "🏊" },
+  ],
+  questions: [
+    { en: "what", ru: "что", ico: "❓" },
+    { en: "where", ru: "где", ico: "📍" },
+    { en: "who", ru: "кто", ico: "👤" },
+    { en: "when", ru: "когда", ico: "🕒" },
+    { en: "why", ru: "почему", ico: "💡" },
+    { en: "how", ru: "как", ico: "🛠️" },
+    { en: "What is this?", ru: "Что это?", ico: "❔" },
+    { en: "Where is the cat?", ru: "Где кот?", ico: "🐱" },
+    { en: "Who is it?", ru: "Кто это?", ico: "🧒" },
+    { en: "How are you?", ru: "Как дела?", ico: "😊" },
+  ],
 };
+
+const ENG_ARTICLE_QUIZ = [
+  { q: "Что такое артикль?", ok: "маленькое слово перед предметом", choices: ["маленькое слово перед предметом", "знак препинания", "имя человека"] },
+  { q: "A или an значит…", ok: "один любой предмет", choices: ["один любой предмет", "все предметы сразу", "вчерашний день"] },
+  { q: "The значит…", ok: "этот, уже известный предмет", choices: ["этот, уже известный предмет", "никакой предмет", "только число"] },
+  { q: "Когда ставим a?", ok: "говорим про один предмет впервые", choices: ["говорим про один предмет впервые", "предмет уже назвали", "предметов много"] },
+  { q: "Когда ставим the?", ok: "предмет уже знаем или он один такой", choices: ["предмет уже знаем или он один такой", "предмет совсем любой", "слова нет в словаре"] },
+  { q: "Перед apple нужен…", ok: "an", choices: ["a", "an", "the"] },
+  { q: "Перед book нужен…", ok: "a", choices: ["a", "an", "сколько"] },
+  { q: "The sun — почему the?", ok: "солнце одно, мы его знаем", choices: ["солнце одно, мы его знаем", "солнце любое из многих", "это глагол"] },
+  { q: "I see a cat. a значит…", ok: "какая-то одна кошка", choices: ["какая-то одна кошка", "все кошки мира", "кота нет"] },
+  { q: "The cat is black. the значит…", ok: "та самая кошка", choices: ["та самая кошка", "любая кошка", "чёрный цвет"] },
+  { q: "An egg — почему an?", ok: "egg начинается с гласного звука", choices: ["egg начинается с гласного звука", "egg — это цвет", "так короче"] },
+  { q: "Сначала I see a dog. Потом…", ok: "The dog is big", choices: ["The dog is big", "A dog is a", "Dog the big"] },
+];
 
 
 const RANKS = [
@@ -2215,9 +2383,9 @@ const ACHIEVEMENTS = [
   { id: "easy_perfect", icon: "🌱", name: "Лёгкий герой", desc: "10/10 на лёгком", check: (s) => s.runs.some((r) => (r.level || 1) === 1 && r.correct === 10), progress: (s) => ({ current: bestOn(s, 1), target: 10 }) },
   { id: "medium_go", icon: "⭐", name: "Смелее", desc: "Пройди средний уровень", check: (s) => s.runs.some((r) => r.level === 2), progress: (s) => ({ current: s.runs.filter((r) => r.level === 2).length, target: 1 }) },
   { id: "medium_perfect", icon: "🌟", name: "Двузначный", desc: "10/10 на среднем", check: (s) => s.runs.some((r) => r.level === 2 && r.correct === 10), progress: (s) => ({ current: bestOn(s, 2), target: 10 }) },
-  { id: "sharp_go", icon: "⚡", name: "Через десяток", desc: "Пройди сложный уровень", check: (s) => s.runs.some((r) => r.level === 3), progress: (s) => ({ current: s.runs.filter((r) => r.level === 3).length, target: 1 }) },
-  { id: "sharp_perfect", icon: "💥", name: "Ловкий счёт", desc: "10/10 на сложном", check: (s) => s.runs.some((r) => r.level === 3 && r.correct === 10), progress: (s) => ({ current: bestOn(s, 3), target: 10 }) },
-  { id: "hard_go", icon: "🔥", name: "Огонёк", desc: "Пройди хард", check: (s) => s.runs.some((r) => r.level === 4), progress: (s) => ({ current: s.runs.filter((r) => r.level === 4).length, target: 1 }) },
+  { id: "sharp_go", icon: "⚡", name: "Через десяток", desc: "Пройди уровень «С переходом»", check: (s) => s.runs.some((r) => r.level === 3), progress: (s) => ({ current: s.runs.filter((r) => r.level === 3).length, target: 1 }) },
+  { id: "sharp_perfect", icon: "💥", name: "Ловкий счёт", desc: "10/10 на уровне «С переходом»", check: (s) => s.runs.some((r) => r.level === 3 && r.correct === 10), progress: (s) => ({ current: bestOn(s, 3), target: 10 }) },
+  { id: "hard_go", icon: "🔥", name: "Огонёк", desc: "Пройди уровень «Уравнения»", check: (s) => s.runs.some((r) => r.level === 4), progress: (s) => ({ current: s.runs.filter((r) => r.level === 4).length, target: 1 }) },
   { id: "hard_time", icon: "⏱️", name: "Успел!", desc: "Хард до конца минуты", check: (s) => s.runs.some((r) => r.level === 4 && !r.timedOut), progress: (s) => ({ current: s.runs.filter((r) => r.level === 4 && !r.timedOut).length, target: 1 }) },
   { id: "hard_perfect", icon: "🏆", name: "Молния", desc: "10/10 на харде вовремя", check: (s) => s.runs.some((r) => r.level === 4 && r.correct === 10 && !r.timedOut), progress: (s) => ({ current: bestOn(s, 4, (r) => !r.timedOut), target: 10 }) },
   { id: "exam_go", icon: "📕", name: "К контрольной", desc: "Пройди реальный хард", check: (s) => s.runs.some((r) => r.level === 5), progress: (s) => ({ current: s.runs.filter((r) => r.level === 5).length, target: 1 }) },
@@ -3745,12 +3913,13 @@ function claimDailyBox() {
 }
 
 function levelCfg(level, mode = selectedMode) {
-  if (isBattleLevel(level)) {
+  if (isBattleLevel(level, mode)) {
     const base = LEVELS[level] || LEVELS[BATTLE_LEVEL];
     const extra = BATTLE_CFG[level] || {};
     return { ...base, ...extra, battle: true };
   }
   if (mode === MODE_UNITS) return UNIT_LEVELS[level] || UNIT_LEVELS[1];
+  if (mode === MODE_CHAIN) return CHAIN_LEVELS[level] || CHAIN_LEVELS[1];
   if (mode === MODE_MUL) return MUL_LEVELS[level] || MUL_LEVELS[1];
   if (mode === MODE_DIV) return DIV_LEVELS[level] || DIV_LEVELS[1];
   if (mode === MODE_ENG) return ENG_LEVELS[level] || ENG_LEVELS[1];
@@ -3829,7 +3998,8 @@ function secretGateNeeds() {
   const need = [];
   for (let l = 1; l <= 5; l += 1) {
     need.push({ mode: MODE_BASIC, level: l });
-    need.push({ mode: MODE_CHAIN, level: l });
+    // Задачи читают, 40 секунд для них нечестно: на «Задачи» и «Смешанно» хватает 10/10.
+    need.push({ mode: MODE_CHAIN, level: l, speed: l < 4 });
   }
   for (let l = 1; l <= 5; l += 1) need.push({ mode: MODE_MUL, level: l });
   for (let l = 1; l <= 5; l += 1) need.push({ mode: MODE_DIV, level: l });
@@ -3837,14 +4007,19 @@ function secretGateNeeds() {
   return need;
 }
 
+function secretNeedOk(need) {
+  if (need.speed === false) return isCleared(need.mode, need.level);
+  return fastPerfect(need.mode, need.level);
+}
+
 function secretGateProgress() {
   const need = secretGateNeeds();
-  const current = need.filter((n) => fastPerfect(n.mode, n.level)).length;
+  const current = need.filter((n) => secretNeedOk(n)).length;
   return { current, target: need.length };
 }
 
 function isSecretGateReady() {
-  return secretGateNeeds().every((n) => fastPerfect(n.mode, n.level));
+  return secretGateNeeds().every((n) => secretNeedOk(n));
 }
 
 function isSecretUnlocked() {
@@ -3900,8 +4075,12 @@ function equippedSkill() {
   return id && SKILLS[id] && state.shop.skills.includes(id) ? SKILLS[id] : null;
 }
 
-function isBattleLevel(id) {
-  return BATTLE_LEVELS.includes(Number(id));
+function modeHasBattles(mode = selectedMode) {
+  return mode === MODE_BASIC || mode === MODE_CHAIN || mode === MODE_MUL || mode === MODE_DIV || mode === MODE_UNITS;
+}
+
+function isBattleLevel(id, mode = selectedMode) {
+  return modeHasBattles(mode) && BATTLE_LEVELS.includes(Number(id));
 }
 
 function battleCfg(id = selectedLevel) {
@@ -4113,6 +4292,10 @@ function mapLayoutForMode(mode = selectedMode) {
       { id: 5, kind: "level", col: 5, row: 2 },
       { id: 6, kind: "level", col: 2, row: 3 },
       { id: 7, kind: "level", col: 4, row: 3 },
+      { id: 8, kind: "level", col: 1, row: 4 },
+      { id: 9, kind: "level", col: 3, row: 4 },
+      { id: 10, kind: "level", col: 5, row: 4 },
+      { id: 11, kind: "level", col: 3, row: 5 },
     ];
   }
   if (mode === MODE_CODE) {
@@ -4333,49 +4516,121 @@ function startIsoOf(record) {
   return record.date;
 }
 
-function generateEasy() {
+function mathItem(text, answer, extra = {}) {
+  return { text, answer, op: extra.op || "+", a: extra.a, b: extra.b, c: extra.c, ...extra };
+}
+
+function generateWithin20() {
   if (Math.random() < 0.55) {
-    const a = rand(1, 19);
-    const b = rand(0, 20 - a);
-    return { a, b, op: "+", answer: a + b };
+    const a = rand(1, 18);
+    const b = rand(1, 20 - a);
+    return mathItem(`${a} + ${b} = ?`, a + b, { a, b, op: "+" });
   }
-  const a = rand(1, 20);
-  const b = rand(0, a);
-  return { a, b, op: "−", answer: a - b };
+  const a = rand(2, 20);
+  const b = rand(1, a - 1);
+  return mathItem(`${a} − ${b} = ?`, a - b, { a, b, op: "−" });
 }
 
-function generateSecretBasic() {
+function twoDigit(tens, ones) {
+  return tens * 10 + ones;
+}
+
+function generateTwoDigitNoCarry() {
   if (Math.random() < 0.5) {
-    const sum = rand(11, 30);
-    const a = rand(1, sum - 1);
-    return { a, b: sum - a, op: "+", answer: sum, text: `${a} + ${sum - a} = ?` };
+    let aT = rand(1, 7);
+    let bT = rand(1, 8 - aT);
+    let aO = rand(0, 8);
+    let bO = rand(0, 9 - aO);
+    if (aO === 0 && bO === 0) bO = 1;
+    const a = twoDigit(aT, aO);
+    const b = twoDigit(bT, bO);
+    return mathItem(`${a} + ${b} = ?`, a + b, { a, b, op: "+" });
   }
-  const a = rand(11, 30);
-  const b = rand(1, Math.min(9, a));
-  return { a, b, op: "−", answer: a - b, text: `${a} − ${b} = ?` };
+  const aT = rand(2, 9);
+  const bT = rand(1, aT - 1);
+  const bO = rand(0, 8);
+  const aO = rand(bO, 9);
+  const a = twoDigit(aT, aO);
+  const b = twoDigit(bT, bO);
+  if (a === b) return generateTwoDigitNoCarry();
+  return mathItem(`${a} − ${b} = ?`, a - b, { a, b, op: "−" });
 }
 
-function generateSecretChain() {
+function generateTwoDigitCarry(maxSum = 99) {
+  if (Math.random() < 0.5) {
+    let guard = 0;
+    while (guard < 40) {
+      const a = rand(15, 89);
+      const top = Math.min(89, maxSum - a);
+      if (top < 15) {
+        guard += 1;
+        continue;
+      }
+      const b = rand(15, top);
+      const carry = (a % 10) + (b % 10) >= 10;
+      if (carry && a + b <= maxSum && a + b >= 20) {
+        return mathItem(`${a} + ${b} = ?`, a + b, { a, b, op: "+" });
+      }
+      guard += 1;
+    }
+    return mathItem("27 + 15 = ?", 42, { a: 27, b: 15, op: "+" });
+  }
   let guard = 0;
-  while (guard < 220) {
-    const a = rand(1, 28);
-    const b = rand(1, 12);
-    const c = rand(1, 12);
-    const op1 = Math.random() < 0.5 ? "+" : "−";
-    const op2 = Math.random() < 0.5 ? "+" : "−";
-    const step1 = op1 === "+" ? a + b : a - b;
-    const result = op2 === "+" ? step1 + c : step1 - c;
-    const badEqualSub = (op1 === "−" && a === b) || (op2 === "−" && step1 === c);
-    if (step1 >= 0 && result >= 0 && step1 <= 30 && result <= 30 && !badEqualSub) {
-      return {
-        a, b, c, op1, op2,
-        text: `${a} ${op1} ${b} ${op2} ${c} = ?`,
-        answer: result,
-      };
+  while (guard < 40) {
+    const a = rand(21, Math.min(99, maxSum));
+    const b = rand(12, a - 2);
+    const borrow = (a % 10) < (b % 10);
+    if (borrow && a - b >= 2) {
+      return mathItem(`${a} − ${b} = ?`, a - b, { a, b, op: "−" });
     }
     guard += 1;
   }
-  return { a: 20, b: 5, c: 3, op1: "+", op2: "−", text: "20 + 5 − 3 = ?", answer: 22 };
+  return mathItem("42 − 17 = ?", 25, { a: 42, b: 17, op: "−" });
+}
+
+function generateEquation(max = 40) {
+  const kind = rand(0, 3);
+  if (kind === 0) {
+    const a = rand(2, Math.max(3, Math.floor(max / 2)));
+    const x = rand(2, Math.max(3, max - a));
+    const sum = a + x;
+    if (sum > max) return generateEquation(max);
+    return mathItem(`□ + ${a} = ${sum}`, x, { a, b: sum, op: "eq", hint: "Какое число спрятано в окошке?" });
+  }
+  if (kind === 1) {
+    const a = rand(2, Math.max(3, Math.floor(max / 2)));
+    const x = rand(2, Math.max(3, max - a));
+    const sum = a + x;
+    if (sum > max) return generateEquation(max);
+    return mathItem(`${a} + □ = ${sum}`, x, { a, b: sum, op: "eq", hint: "Какое число спрятано в окошке?" });
+  }
+  if (kind === 2) {
+    const a = rand(8, max);
+    const x = rand(2, a - 2);
+    const rest = a - x;
+    return mathItem(`${a} − □ = ${rest}`, x, { a, b: rest, op: "eq", hint: "Какое число спрятано в окошке?" });
+  }
+  const x = rand(6, max);
+  const a = rand(2, x - 2);
+  const rest = x - a;
+  return mathItem(`□ − ${a} = ${rest}`, x, { a, b: rest, op: "eq", hint: "Какое число спрятано в окошке?" });
+}
+
+function generateBasicProblem(level) {
+  if (level === 2) return generateTwoDigitNoCarry();
+  if (level === 3) return generateTwoDigitCarry(99);
+  if (level === 4) return generateEquation(40);
+  if (level === 5) return Math.random() < 0.5 ? generateTwoDigitCarry(100) : generateEquation(80);
+  if (level >= 6) return Math.random() < 0.45 ? generateEquation(100) : generateTwoDigitCarry(100);
+  return generateWithin20();
+}
+
+function generateEasy() {
+  return generateWithin20();
+}
+
+function generateSecretBasic() {
+  return generateBasicProblem(6);
 }
 
 function generateLengthConvert(kind = "compound10") {
@@ -4969,54 +5224,220 @@ const CLOCK_LESSON = [
 ];
 
 function generateMedium() {
-  if (Math.random() < 0.5) {
-    const sum = rand(10, 20);
-    const a = rand(1, sum - 1);
-    const b = sum - a;
-    return { a, b, op: "+", answer: sum };
+  return generateTwoDigitNoCarry();
+}
+
+function evalLeftToRight(a, op1, b, op2, c) {
+  const step = op1 === "+" ? a + b : a - b;
+  return op2 === "+" ? step + c : step - c;
+}
+
+function generateTriple(opts = {}) {
+  const maxN = opts.maxN || 12;
+  const maxAns = opts.maxAns || 30;
+  const twoDigitNums = !!opts.twoDigit;
+  let guard = 0;
+  while (guard < 80) {
+    const a = twoDigitNums ? rand(12, maxN) : rand(2, maxN);
+    const b = twoDigitNums ? rand(11, Math.min(40, maxN)) : rand(2, Math.min(9, maxN));
+    const c = twoDigitNums ? rand(11, Math.min(40, maxN)) : rand(2, Math.min(9, maxN));
+    const op1 = Math.random() < 0.5 ? "+" : "−";
+    const op2 = Math.random() < 0.5 ? "+" : "−";
+    const step = op1 === "+" ? a + b : a - b;
+    const answer = evalLeftToRight(a, op1, b, op2, c);
+    if (step >= 1 && answer >= 1 && answer <= maxAns && step <= maxAns + 20) {
+      return mathItem(`${a} ${op1} ${b} ${op2} ${c} = ?`, answer, {
+        a, b, c, op1, op2, op: "tri",
+      });
+    }
+    guard += 1;
   }
-  const a = rand(10, 20);
-  const b = rand(1, a - 1);
-  return { a, b, op: "−", answer: a - b };
+  return mathItem("8 + 5 − 4 = ?", 9, { a: 8, b: 5, c: 4, op1: "+", op2: "−", op: "tri" });
+}
+
+function generateParen(opts = {}) {
+  const maxN = opts.maxN || 16;
+  const maxAns = opts.maxAns || 30;
+  const twoDigitNums = !!opts.twoDigit;
+  const pick = () => (twoDigitNums ? rand(11, maxN) : rand(2, maxN));
+  let guard = 0;
+  while (guard < 80) {
+    const kind = rand(0, 3);
+    const a = pick();
+    const b = pick();
+    const c = pick();
+    let text = "";
+    let answer = 0;
+    if (kind === 0) {
+      answer = (a + b) - c;
+      text = `(${a} + ${b}) − ${c} = ?`;
+    } else if (kind === 1) {
+      answer = a - (b + c);
+      text = `${a} − (${b} + ${c}) = ?`;
+    } else if (kind === 2) {
+      answer = (a - b) + c;
+      text = `(${a} − ${b}) + ${c} = ?`;
+    } else {
+      answer = a + (b - c);
+      text = `${a} + (${b} − ${c}) = ?`;
+    }
+    const innerOk = kind === 0 || kind === 1
+      ? true
+      : (kind === 2 ? a - b >= 1 : b - c >= 1);
+    if (innerOk && answer >= 1 && answer <= maxAns) {
+      return mathItem(text, answer, { a, b, c, op: "paren", hint: "Сначала посчитай скобки" });
+    }
+    guard += 1;
+  }
+  return mathItem("18 − (6 + 5) = ?", 7, { a: 18, b: 6, c: 5, op: "paren", hint: "Сначала посчитай скобки" });
+}
+
+function ruPlural(n, one, few, many) {
+  const n10 = n % 10;
+  const n100 = n % 100;
+  if (n10 === 1 && n100 !== 11) return one;
+  if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return few;
+  return many;
+}
+
+const WORD_KIDS = [
+  { name: "Маша", gen: "Маши" },
+  { name: "Петя", gen: "Пети" },
+  { name: "Аня", gen: "Ани" },
+  { name: "Ваня", gen: "Вани" },
+  { name: "Соня", gen: "Сони" },
+  { name: "Коля", gen: "Коли" },
+  { name: "Лиза", gen: "Лизы" },
+  { name: "Дима", gen: "Димы" },
+];
+const WORD_THINGS = [
+  { one: "наклейка", few: "наклейки", many: "наклеек" },
+  { one: "марка", few: "марки", many: "марок" },
+  { one: "карандаш", few: "карандаша", many: "карандашей" },
+  { one: "конфета", few: "конфеты", many: "конфет" },
+  { one: "книга", few: "книги", many: "книг" },
+  { one: "яблоко", few: "яблока", many: "яблок" },
+];
+
+function wordThing(n, thing) {
+  return `${n} ${ruPlural(n, thing.one, thing.few, thing.many)}`;
+}
+
+function generateWordProblem(hard = false) {
+  const kid = WORD_KIDS[rand(0, WORD_KIDS.length - 1)];
+  let other = WORD_KIDS[rand(0, WORD_KIDS.length - 1)];
+  if (other.name === kid.name) other = WORD_KIDS[(WORD_KIDS.findIndex((k) => k.name === kid.name) + 1) % WORD_KIDS.length];
+  const thing = WORD_THINGS[rand(0, WORD_THINGS.length - 1)];
+  const lo = hard ? 12 : 6;
+  const hi = hard ? 48 : 24;
+  const kind = rand(0, 7);
+  if (kind === 0) {
+    const a = rand(lo, hi);
+    const b = rand(3, hard ? 18 : 10);
+    const c = rand(2, Math.min(a + b - 1, hard ? 16 : 9));
+    const answer = a + b - c;
+    return mathItem(
+      `У ${kid.gen} было ${wordThing(a, thing)}. Друг подарил ещё ${b}. Потом отдали ${c}. Сколько осталось?`,
+      answer,
+      { op: "word", word: true, a, b, c }
+    );
+  }
+  if (kind === 1) {
+    const a = rand(lo + 4, hi);
+    const b = rand(2, a - 3);
+    const c = rand(2, hard ? 16 : 9);
+    const answer = a - b + c;
+    return mathItem(
+      `В коробке лежало ${wordThing(a, thing)}. Взяли ${b}, потом положили ещё ${c}. Сколько стало?`,
+      answer,
+      { op: "word", word: true, a, b, c }
+    );
+  }
+  if (kind === 2) {
+    const a = rand(lo, hi);
+    const b = rand(3, hard ? 20 : 12);
+    const left = a + b;
+    const c = rand(2, left - 2);
+    return mathItem(
+      `На полке стояло ${a} книг. Поставили ещё ${b}. Потом взяли ${c}. Сколько книг осталось?`,
+      left - c,
+      { op: "word", word: true, a, b, c }
+    );
+  }
+  if (kind === 3) {
+    const a = rand(lo + 2, hi);
+    const b = rand(2, a - 2);
+    const c = rand(2, hard ? 14 : 8);
+    return mathItem(
+      `В автобусе ехало ${a} человек. На остановке вышли ${b}, потом зашли ${c}. Сколько человек стало?`,
+      a - b + c,
+      { op: "word", word: true, a, b, c }
+    );
+  }
+  if (kind === 4) {
+    const a = rand(hard ? 8 : 4, hard ? 20 : 12);
+    const b = rand(2, hard ? 12 : 7);
+    const answer = a + (a + b);
+    return mathItem(
+      `У ${kid.gen} ${wordThing(a, thing)}, а у ${other.gen} на ${b} больше. Сколько ${thing.many} у них вместе?`,
+      answer,
+      { op: "word", word: true, a, b }
+    );
+  }
+  if (kind === 5) {
+    const a = rand(lo, hi);
+    const b = rand(lo, hi);
+    const c = rand(2, a + b - 2);
+    return mathItem(
+      `Купили ${a} яблок и ${b} груш. Съели ${c} фруктов. Сколько фруктов осталось?`,
+      a + b - c,
+      { op: "word", word: true, a, b, c }
+    );
+  }
+  if (kind === 6) {
+    const a = rand(lo, hi);
+    const b = rand(4, hard ? 20 : 12);
+    const pages = a + b + rand(4, hard ? 18 : 10);
+    return mathItem(
+      `${kid.name}: вчера ${a} страниц, сегодня ещё ${b}. В книге ${pages} страниц. Сколько страниц осталось?`,
+      pages - a - b,
+      { op: "word", word: true, a, b, c: pages }
+    );
+  }
+  const a = rand(lo + 6, hi + 8);
+  const b = rand(3, a - 4);
+  const c = rand(2, a - b - 1);
+  return mathItem(
+    `В вазе было ${wordThing(a, thing)}. Сначала взяли ${b}, потом ещё ${c}. Сколько осталось?`,
+    a - b - c,
+    { op: "word", word: true, a, b, c }
+  );
 }
 
 function generateChainProblem(level) {
-  const mediumOrHard = level >= 2;
-  const hardish = level >= 3;
-  const noZero = mediumOrHard;
-  const minBase = noZero ? 1 : 0;
-  let a = rand(minBase, 18);
-  let b = rand(minBase, 10);
-  let c = rand(minBase, hardish ? 10 : 8);
-  let op1 = Math.random() < 0.5 ? "+" : "−";
-  let op2 = Math.random() < 0.5 ? "+" : "−";
-  let guard = 0;
-  while (guard < 200) {
-    if (noZero && (a === 0 || b === 0 || c === 0)) {
-      a = rand(1, 18); b = rand(1, 10); c = rand(1, hardish ? 10 : 8); guard += 1; continue;
-    }
-    const step1 = op1 === "+" ? a + b : a - b;
-    const result = op2 === "+" ? step1 + c : step1 - c;
-    const badEqualSub = (op1 === "−" && a === b) || (op2 === "−" && step1 === c);
-    if (step1 < 0 || result < 0 || step1 > 20 || result > 20 || badEqualSub) {
-      a = rand(minBase, 18); b = rand(minBase, 10); c = rand(minBase, hardish ? 10 : 8);
-      if (hardish && Math.random() < 0.55) {
-        op1 = Math.random() < 0.5 ? "+" : "−";
-        op2 = op1 === "+" ? "−" : "+";
-      } else {
-        op1 = Math.random() < 0.5 ? "+" : "−";
-        op2 = Math.random() < 0.5 ? "+" : "−";
-      }
-      guard += 1;
-      continue;
-    }
-    return {
-      a, b, c, op1, op2,
-      text: `${a} ${op1} ${b} ${op2} ${c} = ?`,
-      answer: result,
-    };
+  if (level === 2) return generateParen({ maxN: 16, maxAns: 30 });
+  if (level === 3) {
+    return Math.random() < 0.5
+      ? generateTriple({ twoDigit: true, maxN: 48, maxAns: 90 })
+      : generateParen({ twoDigit: true, maxN: 40, maxAns: 80 });
   }
-  return { a: 8, b: 3, c: 2, op1: "+", op2: "−", text: "8 + 3 − 2 = ?", answer: 9 };
+  if (level === 4) return generateWordProblem(false);
+  if (level === 5) {
+    const roll = Math.random();
+    if (roll < 0.5) return generateWordProblem(true);
+    if (roll < 0.75) return generateParen({ twoDigit: true, maxN: 42, maxAns: 80 });
+    return generateTriple({ twoDigit: true, maxN: 50, maxAns: 90 });
+  }
+  if (level >= 6) {
+    return Math.random() < 0.55
+      ? generateParen({ twoDigit: true, maxN: 55, maxAns: 90 })
+      : generateTriple({ twoDigit: true, maxN: 60, maxAns: 99 });
+  }
+  return generateTriple({ maxN: 12, maxAns: 24 });
+}
+
+function generateSecretChain() {
+  return generateChainProblem(6);
 }
 
 function generateCrossingAdd() {
@@ -5034,7 +5455,7 @@ function generateCrossingSub() {
 }
 
 function generateSharpFocus() {
-  return Math.random() < 0.5 ? generateCrossingAdd() : generateCrossingSub();
+  return generateTwoDigitCarry(99);
 }
 
 function repeatedSum(n, times) {
@@ -5249,11 +5670,27 @@ function generateEngProblem(level) {
     return generateEngType(bank);
   }
   if (kind === "mixed") {
-    const keys = Object.keys(ENG_WORDS);
+    const keys = ["animals", "colors", "school", "phrases"];
     const bank = ENG_WORDS[keys[rand(0, keys.length - 1)]];
     return generateEngQuiz(bank);
   }
+  if (kind === "articles") return generateArticleQuiz();
   return generateEngQuiz(ENG_WORDS[kind] || ENG_WORDS.animals);
+}
+
+function generateArticleQuiz() {
+  const item = ENG_ARTICLE_QUIZ[rand(0, ENG_ARTICLE_QUIZ.length - 1)];
+  const q = shuffleChoices(item.ok, item.choices);
+  return {
+    text: item.q,
+    hint: "Вспомни урок: a — любой один, the — этот",
+    choices: q.choices,
+    answer: q.answer,
+    choice: true,
+    a: item.q,
+    b: item.ok,
+    op: "EN",
+  };
 }
 
 function pickCodeQuizItem(kind) {
@@ -5315,16 +5752,18 @@ function generateProblem(level) {
     return selectedMode === MODE_CHAIN ? generateSecretChain() : generateSecretBasic();
   }
   if (selectedMode === MODE_CHAIN) return generateChainProblem(level);
-  if (level >= 3) return generateSharpFocus();
-  if (level === 2) return generateMedium();
-  return generateEasy();
+  return generateBasicProblem(level);
+}
+
+function problemKey(p) {
+  return p.text || `${p.a}${p.op}${p.b}${p.c || ""}`;
 }
 
 function pushUnique(items, seen, make, guardMax) {
   let guard = 0;
   while (guard < guardMax) {
     const p = make();
-    const key = `${p.a}${p.op}${p.b}`;
+    const key = problemKey(p);
     if (!seen.has(key)) {
       seen.add(key);
       items.push(p);
@@ -5334,6 +5773,23 @@ function pushUnique(items, seen, make, guardMax) {
   }
   items.push(make());
   return false;
+}
+
+function generateUniqueRun(make) {
+  const items = [];
+  const seen = new Set();
+  let guard = 0;
+  while (items.length < TOTAL && guard < 220) {
+    const p = make();
+    const key = problemKey(p);
+    if (!seen.has(key)) {
+      seen.add(key);
+      items.push(p);
+    }
+    guard += 1;
+  }
+  while (items.length < TOTAL) items.push(make());
+  return items;
 }
 
 function shuffle(list) {
@@ -5348,11 +5804,7 @@ function shuffle(list) {
 }
 
 function generateSharpRun() {
-  const items = [];
-  const seen = new Set();
-  for (let i = 0; i < 7; i += 1) pushUnique(items, seen, generateSharpFocus, 40);
-  for (let i = 0; i < 3; i += 1) pushUnique(items, seen, generateMedium, 40);
-  return shuffle(items);
+  return generateUniqueRun(() => generateBasicProblem(3));
 }
 
 function generateRun(level) {
@@ -5449,26 +5901,9 @@ function generateRun(level) {
     return items;
   }
   if (selectedMode === MODE_CHAIN) {
-    const items = [];
-    const seen = new Set();
-    while (items.length < TOTAL) pushUnique(items, seen, () => generateChainProblem(level), 80);
-    return items;
+    return generateUniqueRun(() => generateChainProblem(level));
   }
-  if (level >= 3) return generateSharpRun();
-  const items = [];
-  const seen = new Set();
-  let guard = 0;
-  while (items.length < TOTAL && guard < 120) {
-    const p = generateProblem(level);
-    const key = `${p.a}${p.op}${p.b}`;
-    if (!seen.has(key)) {
-      seen.add(key);
-      items.push(p);
-    }
-    guard += 1;
-  }
-  while (items.length < TOTAL) items.push(generateProblem(level));
-  return items;
+  return generateUniqueRun(() => generateBasicProblem(level));
 }
 
 function showScreen(name) {
@@ -5992,7 +6427,7 @@ function answersReviewHtml(answers) {
     const expr = a.multi
       ? `${escapeHtml((a.text || "").split("=")[0].trim())} = ${escapeHtml(String(kid))}`
       : a.text
-        ? escapeHtml(a.text.replace("?", String(kid))).replace(/\n/g, "<br>")
+        ? escapeHtml(a.text.includes("?") ? a.text.replace("?", String(kid)) : `${a.text} → ${kid}`).replace(/\n/g, "<br>")
         : `${a.a} ${a.op} ${a.b} = ${kid}`;
     return `<li class="${cls}">
       <span class="n">${i + 1}.</span>
@@ -6006,7 +6441,7 @@ function historyItemHtml(r, detailed) {
   const mode = r.mode || MODE_BASIC;
   const lvl = levelCfg(r.level || 1, mode) || { name: "Уровень" };
   const modeInfo = MODE_META[mode] || MODE_META[MODE_BASIC];
-  const battleName = isBattleLevel(r.level) ? (battleCfg(r.level).name || "Бой") : null;
+  const battleName = isBattleLevel(r.level, mode) ? (battleCfg(r.level).name || "Бой") : null;
   const lvlName = battleName
     || modeInfo.levelNames[(r.level || 1) - 1]
     || lvl.name
@@ -6195,8 +6630,9 @@ function renderHome() {
   } else if (selectedMode === MODE_ENG || selectedMode === MODE_CODE) {
     if (!isLevelOpen(2)) {
       els.unlockHint.textContent = `Начни с «${modeInfo.levelNames[0]}» — 10/10 откроет следующий этап.`;
-    } else if (!isLevelOpen(5)) {
-      const next = [2, 3, 4, 5].find((id) => !isLevelOpen(id));
+    } else if (!isLevelOpen(modeInfo.maxLevel || 5)) {
+      const max = modeInfo.maxLevel || 5;
+      const next = Array.from({ length: max - 1 }, (_, i) => i + 2).find((id) => !isLevelOpen(id));
       const prev = next - 1;
       els.unlockHint.textContent = `10/10 на «${modeInfo.levelNames[prev - 1]}» откроет «${modeInfo.levelNames[next - 1]}»`;
     } else {
@@ -6216,7 +6652,7 @@ function renderHome() {
     els.unlockHint.textContent = `10/10 на «${modeInfo.levelNames[3]}» откроет «${modeInfo.levelNames[4]}»`;
   } else if (!isLevelOpen(SECRET_LEVEL)) {
     const gate = secretGateProgress();
-    els.unlockHint.textContent = `Секрет: пройди все режимы 10/10 быстрее 40 сек (${gate.current}/${gate.target}).`;
+    els.unlockHint.textContent = `Секрет: 10/10 быстрее 40 сек, а на задачах хватит 10/10 (${gate.current}/${gate.target}).`;
   } else {
     els.unlockHint.textContent = `Все уровни «${modeInfo.unlockText}» открыты — включая секрет!`;
   }
@@ -6473,6 +6909,48 @@ function showDivIntro() {
   });
 }
 
+function showEngIntro(level) {
+  return new Promise((resolve) => {
+    const overlay = document.getElementById("engIntro");
+    const countEl = document.getElementById("engCountdown");
+    const titleEl = document.getElementById("engIntroTitle");
+    const leadEl = document.getElementById("engIntroLead");
+    const bodyEl = document.getElementById("engIntroBody");
+    const skipBtn = document.getElementById("engIntroSkip");
+    if (!overlay || !countEl || !bodyEl) {
+      resolve();
+      return;
+    }
+    const cfg = levelCfg(level, MODE_ENG);
+    const lesson = ENG_LESSONS[cfg.eng] || ENG_LESSONS.articles;
+    if (titleEl) titleEl.textContent = lesson.title;
+    if (leadEl) leadEl.textContent = lesson.lead;
+    bodyEl.innerHTML = (lesson.points || []).map((p) =>
+      `<div class="code-lesson-row"><span class="code-lesson-ico">${p.ico}</span><span>${escapeHtml(p.text)}</span></div>`
+    ).join("");
+    let left = Math.round(ENG_INTRO_MS / 1000);
+    countEl.textContent = String(left);
+    overlay.classList.remove("hidden");
+    overlay.setAttribute("aria-hidden", "false");
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      clearInterval(tick);
+      if (skipBtn) skipBtn.removeEventListener("click", finish);
+      overlay.classList.add("hidden");
+      overlay.setAttribute("aria-hidden", "true");
+      resolve();
+    };
+    const tick = setInterval(() => {
+      left -= 1;
+      countEl.textContent = String(Math.max(0, left));
+      if (left <= 0) finish();
+    }, 1000);
+    if (skipBtn) skipBtn.addEventListener("click", finish);
+  });
+}
+
 function showCodeIntro(level) {
   return new Promise((resolve) => {
     const overlay = document.getElementById("codeIntro");
@@ -6548,6 +7026,10 @@ async function startGame() {
     if (selectedMode === MODE_CODE && !isBattle) {
       showScreen("home");
       await showCodeIntro(startLevel);
+    }
+    if (selectedMode === MODE_ENG && !isBattle && cfg.intro) {
+      showScreen("home");
+      await showEngIntro(startLevel);
     }
     const battleFx = isBattle ? equippedBattlePassives() : {};
     const heroBase = (bcfg && bcfg.heroHp) || BATTLE_HERO_HP;
@@ -6883,7 +7365,8 @@ function renderProblem() {
   const rawText = item.text || `${item.a}  ${item.op}  ${item.b}  =  ?`;
   els.problem.innerHTML = escapeHtml(rawText).replace(/\n/g, "<br>");
   els.problem.classList.toggle("units-cmp", Boolean(item.compare) || Boolean(item.choice) || (item.text && item.text.includes("\n")));
-  els.problem.classList.toggle("mul-long", Boolean(item.hint) || (item.text && item.text.length > 22) || Boolean(item.choice) || Boolean(item.multi) || Boolean(item.clockRead) || Boolean(item.clockSet));
+  els.problem.classList.toggle("word-task", Boolean(item.word) || Boolean(item.text && item.text.length > 42));
+  els.problem.classList.toggle("mul-long", Boolean(item.hint) || (item.text && item.text.length > 22) || Boolean(item.choice) || Boolean(item.multi) || Boolean(item.clockRead) || Boolean(item.clockSet) || Boolean(item.word));
   let hintEl = document.getElementById("mulHint");
   if (!hintEl && els.problemCard) {
     hintEl = document.createElement("div");
@@ -8772,7 +9255,7 @@ function makeKingdomDrill() {
   }
   // math default — лёгкий/средний из пройденного
   const hardEnough = kingdomHasPerfect(MODE_BASIC, 2) || kingdomHasPerfect(MODE_CHAIN, 2);
-  const p = hardEnough ? generateMedium() : generateEasy();
+  const p = hardEnough ? generateBasicProblem(2) : generateBasicProblem(1);
   return {
     ...p,
     text: p.text || `${p.a} ${p.op} ${p.b} = ?`,
@@ -9778,9 +10261,9 @@ ACHIEVEMENTS.push(
     id: "eng_all",
     icon: "🌍",
     name: "Вся лестница EN",
-    desc: "10/10 на всех 7 этапах английского",
-    check: (s) => [1, 2, 3, 4, 5, 6, 7].every((lvl) => stateHasPerfect(s, MODE_ENG, lvl)),
-    progress: (s) => ({ current: [1, 2, 3, 4, 5, 6, 7].filter((lvl) => stateHasPerfect(s, MODE_ENG, lvl)).length, target: 7 }),
+    desc: "10/10 на всех 11 этапах английского",
+    check: (s) => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].every((lvl) => stateHasPerfect(s, MODE_ENG, lvl)),
+    progress: (s) => ({ current: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].filter((lvl) => stateHasPerfect(s, MODE_ENG, lvl)).length, target: 11 }),
   },
   {
     id: "eng_poly",
@@ -9790,7 +10273,7 @@ ACHIEVEMENTS.push(
     check: () => professionUnlocked("eng_poly"),
     progress: () => {
       const p = professionFor(THEME_ENG);
-      return { current: Math.min(p.score, 7), target: 7 };
+      return { current: Math.min(p.score, 11), target: 11 };
     },
   },
   {
@@ -9906,32 +10389,32 @@ ACHIEVEMENTS.push(
   {
     id: "chain_easy",
     icon: "🌱",
-    name: "Комбо-лёгкий",
-    desc: "10/10 на лёгком в режиме 2 действия",
+    name: "Три числа",
+    desc: "10/10 на уровне «Три числа»",
     check: (s) => s.runs.some((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && (r.level || 1) === 1 && r.correct === 10),
     progress: (s) => ({ current: s.runs.filter((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && (r.level || 1) === 1).reduce((m, r) => Math.max(m, r.correct || 0), 0), target: 10 }),
   },
   {
     id: "chain_mid",
     icon: "➕",
-    name: "Комбо-счёт",
-    desc: "10/10 на среднем в режиме 2 действия",
+    name: "Скобки",
+    desc: "10/10 на уровне «Скобки»",
     check: (s) => s.runs.some((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 2 && r.correct === 10),
     progress: (s) => ({ current: s.runs.filter((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 2).reduce((m, r) => Math.max(m, r.correct || 0), 0), target: 10 }),
   },
   {
     id: "chain_sharp",
     icon: "⚡",
-    name: "Комбо-сложный",
-    desc: "10/10 на сложном в режиме 2 действия",
+    name: "Двузначные шаги",
+    desc: "10/10 на двузначных выражениях",
     check: (s) => s.runs.some((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 3 && r.correct === 10),
     progress: (s) => ({ current: s.runs.filter((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 3).reduce((m, r) => Math.max(m, r.correct || 0), 0), target: 10 }),
   },
   {
     id: "chain_hard",
     icon: "⚙️",
-    name: "Комбо-хард",
-    desc: "10/10 на харде в режиме 2 действия вовремя",
+    name: "Задачник",
+    desc: "10/10 на задачах в 2 действия",
     check: (s) => s.runs.some((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 4 && r.correct === 10 && !r.timedOut),
     progress: (s) => ({ current: s.runs.filter((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 4 && !r.timedOut).reduce((m, r) => Math.max(m, r.correct || 0), 0), target: 10 }),
   },
@@ -9939,7 +10422,7 @@ ACHIEVEMENTS.push(
     id: "chain_exam5",
     icon: "📚",
     name: "Комбо-отличник",
-    desc: "Оценка 5 на экзамене 2 шага",
+    desc: "Оценка 5 на смешанном уровне 2 действий",
     check: (s) => s.runs.some((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 5 && r.grade === 5 && !r.timedOut),
     progress: (s) => ({ current: s.runs.some((r) => (r.mode || MODE_BASIC) === MODE_CHAIN && r.level === 5 && r.grade === 5 && !r.timedOut) ? 1 : 0, target: 1 }),
   },

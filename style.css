@@ -3800,6 +3800,15 @@ body.fw-perfect .fw-canvas {
   font-size: clamp(18px, 5vw, 26px);
   line-height: 1.2;
 }
+.problem.word-task,
+#game .problem.word-task {
+  font-size: clamp(15px, 4.2vw, 20px);
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: normal;
+  font-weight: 800;
+}
 
 .ach.more-ach {
   border-style: dashed;
