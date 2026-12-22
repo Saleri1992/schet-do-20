@@ -85,3 +85,56 @@ create policy "update ops_saves"
   on ops_saves for update
   using (char_length(trim(nick)) between 3 and 32)
   with check (char_length(trim(nick)) between 3 and 32);
+
+-- ============================================================
+-- Родительский мониторинг (kid_events)
+-- Пишет и читает только Edge Function kid-monitor (service role).
+-- Для anon/публичного ключа доступа нет: RLS включён, политик нет.
+-- ============================================================
+
+create table if not exists kid_events (
+  id bigserial primary key,
+  nick text not null,
+  device text,
+  session text,
+  type text not null,
+  at timestamptz not null default now(),
+  screen text,
+  run jsonb,
+  data jsonb not null default '{}'::jsonb,
+  created_at timestamptz default now()
+);
+
+create index if not exists kid_events_nick_at on kid_events (nick, at desc);
+create index if not exists kid_events_nick_type_at on kid_events (nick, type, at desc);
+
+alter table kid_events enable row level security;
+
+-- ------------------------------------------------------------
+-- Расписание сводок в Telegram (нужны расширения pg_cron и pg_net:
+-- Database → Extensions → включить оба). Замените ВАШ_PARENT_KEY.
+-- Время в cron — UTC: 17:00 UTC = 20:00 МСК.
+-- ------------------------------------------------------------
+-- select cron.schedule(
+--   'kid-daily-summary',
+--   '0 17 * * *',
+--   $$ select net.http_post(
+--        url := 'https://edetrdhgardsvhoomwto.supabase.co/functions/v1/kid-monitor',
+--        headers := '{"Content-Type":"application/json"}'::jsonb,
+--        body := '{"action":"daily","days":1,"key":"ВАШ_PARENT_KEY"}'::jsonb
+--      ) $$
+-- );
+--
+-- select cron.schedule(
+--   'kid-weekly-summary',
+--   '30 17 * * 0',
+--   $$ select net.http_post(
+--        url := 'https://edetrdhgardsvhoomwto.supabase.co/functions/v1/kid-monitor',
+--        headers := '{"Content-Type":"application/json"}'::jsonb,
+--        body := '{"action":"daily","days":7,"key":"ВАШ_PARENT_KEY"}'::jsonb
+--      ) $$
+-- );
+--
+-- Чистка старых событий (старше 120 дней), раз в сутки:
+-- select cron.schedule('kid-events-cleanup', '15 3 * * *',
+--   $$ delete from kid_events where at < now() - interval '120 days' $$);

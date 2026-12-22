@@ -5919,7 +5919,9 @@ function showScreen(name) {
   }
   if (name !== "game") {
     document.body.classList.remove("type-mode", "choice-mode", "clock-set-mode", "clock-read-mode");
+    if (run && !run.done && window.KidMonitor) window.KidMonitor.runAbort("left_to_" + name);
   }
+  if (window.KidMonitor) window.KidMonitor.screen(name);
   if (name !== "kingdom" && kingdomTimerId) {
     clearInterval(kingdomTimerId);
     kingdomTimerId = 0;
@@ -7082,6 +7084,16 @@ async function startGame() {
       battleWin: false,
       roundBase: 0,
     };
+    if (window.KidMonitor) {
+      const mi = MODE_META[selectedMode] || MODE_META[MODE_BASIC];
+      window.KidMonitor.runStart({
+        mode: selectedMode,
+        modeName: mi.name,
+        level: run.level,
+        levelName: isBattle ? (bcfg && bcfg.name) || "Бой" : (mi.levelNames && mi.levelNames[cfg.id - 1]) || cfg.name,
+        battle: isBattle,
+      });
+    }
     document.body.classList.remove("slow-mo");
     document.body.classList.toggle("in-battle", isBattle);
     const modeInfo = MODE_META[selectedMode] || MODE_META[MODE_BASIC];
@@ -7814,6 +7826,7 @@ function goNext() {
   }
   captureCurrent("—");
   const last = run.answers[run.answers.length - 1];
+  if (window.KidMonitor) window.KidMonitor.answer(!!(last && last.ok), run.answers.length);
   if (run.battle) {
     applyBattleOutcome(!!(last && last.ok));
     if (run.heroHp <= 0) {
@@ -7957,6 +7970,25 @@ function finishRun({ timedOut = false } = {}) {
       ok: a.ok,
     })),
   });
+  if (window.KidMonitor) {
+    try {
+      window.KidMonitor.runEnd({
+        correct,
+        total: run.answers.length || TOTAL,
+        ms,
+        timedOut,
+        grade: grade ? grade.mark : null,
+        battleWin: run.battle ? !!run.battleWin : null,
+        wrong: run.answers.filter((a) => !a.ok).map((a) => ({
+          q: String(a.text || `${a.a} ${a.op} ${a.b}`).replace(/\s+/g, " ").slice(0, 80),
+          given: String(a.given == null ? "—" : a.given).slice(0, 30),
+          right: String(a.answerLabel || (a.choice && a.choices ? a.choices[a.answer - 1] : a.answer)).slice(0, 40),
+        })),
+      });
+    } catch (err) {
+      console.warn("monitor runEnd failed", err);
+    }
+  }
   if (correct === 10 && !timedOut) {
     markCleared(selectedMode, run.battle ? (run.battleId || run.level) : run.level, {
       ms,

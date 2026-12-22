@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Панель родителя · Счёт</title>
+  <link rel="stylesheet" href="parent.css?v=1" />
+</head>
+<body>
+  <main class="pp">
+    <header class="pp-head">
+      <h1>Панель родителя</h1>
+      <div class="pp-auth" id="ppAuth">
+        <input type="password" id="ppKey" placeholder="PARENT_KEY" autocomplete="current-password" />
+        <button type="button" id="ppLogin">Войти</button>
+      </div>
+      <div class="pp-controls hidden" id="ppControls">
+        <select id="ppNick" aria-label="Ребёнок"></select>
+        <div class="pp-range" id="ppRange">
+          <button type="button" data-days="1" class="on">Сегодня</button>
+          <button type="button" data-days="7">7 дней</button>
+          <button type="button" data-days="30">30 дней</button>
+        </div>
+        <button type="button" id="ppRefresh" title="Обновить">↻</button>
+        <button type="button" id="ppSendTg" title="Отправить эту сводку в Telegram">→ Telegram</button>
+        <button type="button" id="ppLogout" class="ghost">Выйти</button>
+      </div>
+    </header>
+
+    <p class="pp-status" id="ppStatus"></p>
+
+    <section class="hidden" id="ppBody">
+      <div class="pp-cards" id="ppCards"></div>
+
+      <div class="pp-grid">
+        <section class="pp-panel">
+          <h2>Сводка</h2>
+          <div class="pp-summary" id="ppSummary"></div>
+        </section>
+        <section class="pp-panel">
+          <h2>Куда уходит время</h2>
+          <div id="ppTimeBar"></div>
+        </section>
+      </div>
+
+      <section class="pp-panel" id="ppDaysWrap">
+        <h2>По дням</h2>
+        <div class="pp-days" id="ppDays"></div>
+      </section>
+
+      <div class="pp-grid">
+        <section class="pp-panel">
+          <h2>По урокам</h2>
+          <div id="ppLessons"></div>
+        </section>
+        <section class="pp-panel">
+          <h2>Частые ошибки</h2>
+          <div id="ppMistakes"></div>
+        </section>
+      </div>
+
+      <div class="pp-grid">
+        <section class="pp-panel">
+          <h2>Последние уроки</h2>
+          <div id="ppRuns"></div>
+        </section>
+        <section class="pp-panel">
+          <h2>Отвлечения</h2>
+          <div id="ppAways"></div>
+        </section>
+      </div>
+
+      <p class="pp-foot" id="ppFoot"></p>
+    </section>
+  </main>
+  <script src="parent.js?v=1"></script>
+</body>
+</html>
